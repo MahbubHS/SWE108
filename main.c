@@ -1,58 +1,69 @@
 #include <stdio.h>
 
-int addEnd(int array[], int size, int newElement){
-    array[size] = newElement;
-    return size +=1;
+#define CAPACITY 10
+
+int addEnd(int array[], int *size, int newElement) {
+    if (*size >= CAPACITY) {
+        printf("Array is Full!\n");
+        return *size;
+    }
+    array[*size] = newElement;
+    return ++(*size);
 }
 
-int addFront(int array[], int size, int newElement){
-    int i = size - 1;
-    while(i >= 0){
+int addFront(int array[], int *size, int newElement) {
+    if (*size >= CAPACITY) {
+        printf("Array is Full!\n");
+        return *size;
+    }
+    for (int i = *size - 1; i >= 0; i--) {
         array[i + 1] = array[i];
-        i--;
     }
-    array[i + 1] = newElement;
-
-    return size += 1;
+    array[0] = newElement;
+    return ++(*size);
 }
 
-int deleteEnd(int array[], int size){
-    return size -= 1;
+int deleteEnd(int array[], int *size) {
+    if (*size <= 0) {
+        printf("Array is Empty!\n");
+        return *size;
+    }
+    array[*size - 1] = 0;
+    return --(*size);
 }
 
-int deleteFront(int array[], int size){
-    int i = 0;
-    while(i< size){
+int deleteFront(int array[], int *size) {
+    if (*size <= 0) {
+        printf("Array is Empty!\n");
+        return *size;
+    }
+    for (int i = 0; i < *size - 1; i++) {
         array[i] = array[i + 1];
-        i++;
     }
-    return size -= 1;
+    array[*size - 1] = 0;
+    return --(*size);
 }
 
-void show(int array[], int size){
-    for(int i = 0; i < size; i++){
+void display(int array[], int size) {
+    for (int i = 0; i < size; i++) {
         printf("%d ", array[i]);
     }
     printf("\n");
 }
 
-int main(){
-    int arr[10] = {1, 3, 4, 2};
-    int sz = 4;
+int main() {
+    int arr[CAPACITY] = {2, 3, 4, 5, 6, 8};
+    int s = 6;
 
-    show(arr, sz);
+    display(arr, s);
 
-    sz = addEnd(arr, sz, 9);
-    show(arr, sz);
+    display(arr, addEnd(arr, &s, 1));
 
-    sz = addFront(arr, sz, 0);
-    show(arr, sz);
+    display(arr, addFront(arr, &s, 0));
 
-    sz = deleteEnd(arr, sz);
-    show(arr, sz);
+    display(arr, deleteEnd(arr, &s));
 
-    sz = deleteFront(arr, sz);
-    show(arr, sz);
+    display(arr, deleteFront(arr, &s));
 
     return 0;
 }

@@ -1,16 +1,13 @@
 #include <stdio.h>
 
-int addEnd(int array[], int *size, int newElement)
-{
+int addEnd(int array[], int *size, int newElement) {
     array[*size] = newElement;
     return *size += 1;
 }
 
-int addFront(int array[], int *size, int newElement)
-{
+int addFront(int array[], int *size, int newElement) {
     int i = *size - 1;
-    while (i >= 0)
-    {
+    while (i >= 0) {
         array[i + 1] = array[i];
         i--;
     }
@@ -19,33 +16,23 @@ int addFront(int array[], int *size, int newElement)
     return *size += 1;
 }
 
-int deleteEnd(int array[], int *size)
-{
-    return *size -= 1;
-}
+int deleteEnd(int array[], int *size) { return *size -= 1; }
 
-int deleteFront(int array[], int *size)
-{
+int deleteFront(int array[], int *size) {
     int i = 0;
-    while (i < *size - 1)
-    {
+    while (i < *size - 1) {
         array[i] = array[i + 1];
         i++;
     }
     return *size -= 1;
 }
 
-void show(int array[], int size)
-{
-    for (int i = 0; i < size; i++)
-    {
-        printf("%d ", array[i]);
-    }
+void show(int array[], int size) {
+    for (int i = 0; i < size; i++) printf("%d ", array[i]);
     printf("\n");
 }
 
-int main()
-{
+int main() {
     int arr[10] = {1, 3, 4, 2};
     int sz = 4;
 
